@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DJ Suarobsky | Asgard Landing - Video Oficial VOLARTE</title>
+    <!-- Google Fonts: Modern & Tech oriented -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #03050b;
+            font-family: 'Outfit', 'Inter', sans-serif;
+            color: #f0f0f0;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* efectos glassmorph */
+        .glass-card {
+            background: rgba(12, 15, 25, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 200, 255, 0.25);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 80px 0 60px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=2070&auto=format');
+            background-size: cover;
+            background-position: center 30%;
+            filter: brightness(0.25) contrast(1.2);
+            z-index: -2;
+        }
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, #03050b, transparent);
+        }
+        .hero-title {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .highlight { color: #00f2fe; text-shadow: 0 0 8px rgba(0,242,254,0.6); }
+        .hero-tag { font-size: 1.3rem; font-weight: 500; letter-spacing: 2px; margin-bottom: 1.5rem; color: #b8f2ff; }
+        .hero-description { font-size: 1.2rem; margin: 1rem 0 2rem; max-width: 550px; opacity: 0.9; }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(95deg, #00c6ff, #0072ff);
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,114,255,0.3);
+            text-decoration: none;
+        }
+        .btn-primary:hover { transform: scale(1.03); background: linear-gradient(95deg, #00d4ff, #0055dd); }
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-whatsapp:hover { background: #128C7E; transform: scale(1.02); }
+
+        section { padding: 80px 0; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            border-radius: 3px;
+        }
+
+        /* artista grid */
+        .artist-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            padding: 30px;
+        }
+        .artist-img { flex: 1.1; min-width: 240px; border-radius: 40px; overflow: hidden; transition: transform 0.4s ease; }
+        .artist-img img { width: 100%; display: block; transition: transform 0.6s; }
+        .artist-img:hover { transform: scale(1.02); }
+        .artist-info { flex: 1; }
+        .artist-name { font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, #fff, #00f2fe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .social-links { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .social-links a { color: white; background: rgba(0, 242, 254, 0.1); padding: 8px 18px; border-radius: 40px; text-decoration: none; transition: 0.2s; border: 1px solid rgba(0,242,254,0.3); }
+        .social-links a:hover { background: #0ef; color: black; }
+
+        /* GALERIA DE IMAGENES DINAMICAS (más DJs + efecto movimiento) */
+        .gallery-motion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .motion-card {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            overflow: hidden;
+            width: 280px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,255,255,0.3);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+        }
+        .motion-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #0ef;
+            box-shadow: 0 25px 30px -12px rgba(0,242,254,0.3);
+        }
+        .img-motion {
+            position: relative;
+            overflow: hidden;
+            height: 180px;
+        }
+        .img-motion img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), filter 0.4s;
+        }
+        .motion-card:hover .img-motion img {
+            transform: scale(1.12) rotate(1deg);
+            filter: brightness(1.1) contrast(1.1);
+        }
+        .card-caption {
+            padding: 16px;
+            text-align: center;
+            font-weight: 600;
+            background: linear-gradient(0deg, rgba(0,0,0,0.6), transparent);
+        }
+
+        /* VIDEO ENCAPSULADO CORREGIDO con miniatura previa y overlay */
+        .video-hero {
+            margin: 40px 0 20px;
+        }
+        .video-main-card {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 32px;
+        }
+        .video-preview-container {
+            position: relative;
+            cursor: pointer;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 30px -12px black;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+        }
+        .video-preview-container:hover {
+            transform: scale(1.01);
+            border-color: #0ef;
+            box-shadow: 0 28px 36px -12px rgba(0,242,254,0.4);
+        }
+        .video-thumb {
+            width: 100%;
+            display: block;
+            border-radius: 28px;
+            transition: transform 0.3s;
+        }
+        .play-button-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+            transition: all 0.3s;
+        }
+        .play-button-overlay i {
+            font-size: 5rem;
+            color: white;
+            text-shadow: 0 0 20px #0ef;
+            opacity: 0.9;
+            transition: transform 0.2s;
+        }
+        .video-preview-container:hover .play-button-overlay i {
+            transform: scale(1.1);
+            color: #00f2fe;
+        }
+        .video-caption {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #c0f0ff;
+        }
+
+        /* YouTube channel */
+        .youtube-card {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+            gap: 30px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .channel-header {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .channel-name {
+            font-weight: 700;
+            background: #ff0000;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+        }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #ff0000;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-outline:hover { background: #ff0000; color: white; transform: scale(1.02); }
+
+        /* events */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .event-card {
+            background: rgba(10, 12, 22, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 28px;
+            border-left: 4px solid #00e0ff;
+            transition: all 0.25s;
+        }
+        .event-card:hover {
+            transform: translateX(6px);
+            background: rgba(20, 25, 45, 0.9);
+        }
+        .cta-section {
+            text-align: center;
+            background: radial-gradient(circle at 30% 10%, rgba(0,100,255,0.2), transparent 70%);
+            border-radius: 48px;
+            margin: 40px 0 20px;
+            padding: 60px 30px;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0 15px;
+        }
+        footer {
+            border-top: 1px solid rgba(0,255,255,0.2);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .animate-hidden {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.6s ease;
+        }
+        .fade-in-up {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .artist-name { font-size: 2rem; }
+            .gallery-motion { gap: 20px; }
+            .play-button-overlay i { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-bg"></div>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-tag"><i class="fas fa-headphones"></i> ASGARD EDM FESTIVAL | VOLARTE</div>
+            <h1 class="hero-title">DJ <span class="highlight">SUAROBSKY</span><br>NEW DANCE SONG</h1>
+            <p class="hero-description">Vive la experiencia del VOLARTE FESTIVAL Cholula 2023. Ritmos que conectan el undergrund con lo épico.</p>
+            <a href="#tickets" class="btn-primary"><i class="fas fa-ticket-alt"></i> BUY TICKETS</a>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <!-- FEATURED ARTIST -->
+        <section id="artist">
+            <h2 class="section-title">FEATURED ARTIST</h2>
+            <div class="artist-grid glass-card">
+                <div class="artist-img">
+                    <img src="https://images.unsplash.com/photo-1598387993441-a364fae14e56?q=80&w=2076&auto=format" alt="DJ Suarobsky">
+                </div>
+                <div class="artist-info">
+                    <div class="artist-name">Ahmad Farahani</div>
+                    <div class="artist-bio">DJ Suarobsky lleva la electrónica a otro nivel. Su presentación en VOLARTE FESTIVAL marcó un hito. Lorem Ipsum has been the industry's standard dummy text.</div>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/@asgardsuarobsky7" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                        <a href="#"><i class="fab fa-spotify"></i> Spotify</a>
+                        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO ENCAPSULADO CORREGIDO con miniatura previa (imagen personalizada + reproductor embed real) -->
+        <section id="featuredVideo">
+            <h2 class="section-title"><i class="fab fa-youtube"></i> LIVE: VOLARTE FESTIVAL CHOLULA 2023</h2>
+            <div class="video-hero glass-card video-main-card">
+                <div id="videoContainer" class="video-preview-container" onclick="loadAndPlayVideo()">
+                    <img id="videoThumb" class="video-thumb" src="https://img.youtube.com/vi/MJTYW5PAav4/maxresdefault.jpg" alt="VOLARTE FESTIVAL DJ Suarobsky" onerror="this.src='https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=2070&auto=format'">
+                    <div class="play-button-overlay">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                </div>
+                <div class="video-caption">
+                    <i class="fas fa-music"></i> ASRbros - VOLARTE FESTIVAL Cholula 2023 pt 2 | Set completo desde el mainstage
+                </div>
+                <!-- El iframe se cargará dinámicamente al hacer clic (para evitar carga automática y mejorar rendimiento) -->
+                <div id="youtubePlayer" style="display:none; margin-top: 20px;">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 28px; overflow: hidden;">
+                        <iframe id="dynamicIframe" style="position: absolute; top:0; left:0; width:100%; height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERÍA DE DJs e IMÁGENES (más imágenes de DJs, con efectos) -->
+        <section id="galleryChannel">
+            <h2 class="section-title"><i class="fas fa-star-of-life"></i> DJs & ASGARD VISUALS</h2>
+            <div class="gallery-motion" id="motionGallery">
+                <!-- imágenes generadas con DJs adicionales -->
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://www.youtube.com/@asgardsuarobsky7" target="_blank" class="btn-outline"><i class="fab fa-youtube"></i> MÁS SETS EN EL CANAL</a>
+            </div>
+        </section>
+
+        <!-- SECCION CANAL YOUTUBE -->
+        <section id="youtubeChannel">
+            <div class="youtube-card glass-card">
+                <div class="youtube-info">
+                    <div class="channel-header">
+                        <i class="fab fa-youtube" style="color:#ff0000;"></i> 
+                        <span class="channel-name">@asgardsuarobsky7</span>
+                        <span class="subscribers"><i class="fas fa-users"></i> 32 suscriptores • 5+ videos</span>
+                    </div>
+                    <p>Sumérgete en los sets exclusivos, visuales cinematográficos y adelantos del nuevo EP. Suscríbete para contenido único.</p>
+                    <a href="https://www.youtube.com/@asgardsuarobsky7" target="_blank" class="btn-outline" style="margin-top:18px;"><i class="fab fa-youtube"></i> SUSCRIBIRSE AHORA</a>
+                </div>
+                <div class="youtube-preview" style="flex:0.9; text-align:center;">
+                    <a href="https://www.youtube.com/@asgardsuarobsky7" target="_blank">
+                        <img src="https://img.youtube.com/vi/MJTYW5PAav4/mqdefault.jpg" alt="Asgard Suarobsky" style="width:100%; border-radius:24px; border:1px solid #0ef;">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPCOMING EVENTS -->
+        <section id="events">
+            <h2 class="section-title">UPCOMING EVENTS</h2>
+            <div class="events-grid">
+                <div class="event-card"><div class="event-title"><i class="fas fa-history"></i> A Brief History of Creation</div><div class="event-detail"><i class="far fa-clock"></i> 14:00AM - 2023 <i class="fas fa-map-marker-alt"></i> SAMUEL KLEIN APT. 256</div><div class="event-desc">It is a long established fact that a reader will be distracted.</div></div>
+                <div class="event-card"><div class="event-title"><i class="fas fa-clock"></i> A Time Travel Postcard</div><div class="event-detail"><i class="far fa-clock"></i> 14:00AM - 2023 SAMUEL KLEIN APT. 256</div><div class="event-desc">It is a long established fact that a reader will be distracted.</div></div>
+                <div class="event-card"><div class="event-title"><i class="fas fa-music"></i> Sleek Hair Sedu Style</div><div class="event-detail"><i class="far fa-clock"></i> 14:00AM - 2023 SAMUEL KLEIN APT. 256</div><div class="event-desc">It is a long established fact that a reader will be distracted.</div></div>
+            </div>
+        </section>
+
+        <!-- New Dance Song & WhatsApp -->
+        <section id="media">
+            <div class="glass-card track-preview" style="text-align:center; padding:40px;">
+                <i class="fas fa-play-circle" style="font-size:3.2rem; color:#0ef;"></i>
+                <h3>NEW DANCE SONG <span class="highlight">"RAGNAROK BEAT"</span></h3>
+                <p>Producido por DJ Suarobsky. Disponible en todas las plataformas.</p>
+                <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+                    <a href="#" class="platform" style="background:#1f1f2e; padding:8px 20px; border-radius:40px; color:white;"><i class="fab fa-spotify"></i> Spotify</a>
+                    <a href="#" class="platform" style="background:#1f1f2e; padding:8px 20px; border-radius:40px; color:white;"><i class="fab fa-apple"></i> Apple Music</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA TICKETS + WHATSAPP -->
+        <section id="tickets" class="cta-section glass-card">
+            <h2>NO TE PIERDAS EL RITMO</h2>
+            <p>Asegura tus boletos ahora. Contacto directo:</p>
+            <div class="contact-buttons">
+                <a href="#" class="btn-primary"><i class="fas fa-ticket-alt"></i> COMPRA TICKETS</a>
+                <a href="https://wa.me/522213878767?text=Hola%20DJ%20Suarobsky%2C%20quiero%20info%20de%20eventos" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WHATSAPP +52 221 387 8767</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div>DJ SUAROBSKY • ASGARD RECORDS</div>
+        <div style="margin-top: 12px;">
+            <a href="#" style="color:#aaa; margin:0 12px;">Privacy</a>
+            <a href="#" style="color:#aaa; margin:0 12px;">Contact</a>
+            <a href="https://wa.me/522213878767" target="_blank" style="color:#aaa;"><i class="fab fa-whatsapp"></i> +52 2213878767</a>
+        </div>
+        <div style="margin-top: 20px; font-size:0.8rem;">© 2025 DJ Suarobsky | EDM Visual Experience</div>
+    </div>
+</footer>
+
+<script>
+    // Función para cargar el video real de YouTube al hacer clic en la miniatura previa
+    window.loadAndPlayVideo = function() {
+        const previewDiv = document.getElementById('videoContainer');
+        const playerDiv = document.getElementById('youtubePlayer');
+        const iframe = document.getElementById('dynamicIframe');
+        if (previewDiv && playerDiv && iframe && !iframe.src) {
+            // Asignar la URL del video con autoplay
+            iframe.src = "https://www.youtube.com/embed/MJTYW5PAav4?autoplay=1&rel=0&modestbranding=1";
+            previewDiv.style.display = 'none';
+            playerDiv.style.display = 'block';
+        }
+    };
+
+    // Inicializar galería con más imágenes de DJs (más variedad)
+    const galleryImages = [
+        { src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=2070&auto=format", title: "Mainstage Energy", icon: "fa-bolt" },
+        { src: "https://images.unsplash.com/photo-1545127398-146a2a7c65d3?q=80&w=2070&auto=format", title: "DJ Suarobsky Studio", icon: "fa-dj" },
+        { src: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?q=80&w=2070&auto=format", title: "Crowd Rave", icon: "fa-users" },
+        { src: "https://images.unsplash.com/photo-1501286353178-1ec881214838?q=80&w=2070&auto=format", title: "Nordic Lights", icon: "fa-cloud-moon" },
+        { src: "https://images.unsplash.com/photo-1614687153866-f04e2b8b2c1c?q=80&w=2071&auto=format", title: "Mythical Beats", icon: "fa-dragon" },
+        { src: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?q=80&w=2070&auto=format", title: "DJ Set Visual", icon: "fa-headphones" },
+        { src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=2070&auto=format", title: "Festival Lights", icon: "fa-lightbulb" }
+    ];
+    
+    const galleryContainer = document.getElementById('motionGallery');
+    if (galleryContainer) {
+        galleryImages.forEach(img => {
+            const card = document.createElement('div');
+            card.className = 'motion-card';
+            card.innerHTML = `
+                <div class="img-motion">
+                    <img src="${img.src}" alt="${img.title}" loading="lazy">
+                </div>
+                <div class="card-caption">
+                    <i class="fas ${img.icon}"></i> ${img.title}
+                </div>
+            `;
+            galleryContainer.appendChild(card);
+        });
+    }
+    
+    // Efecto parallax en las tarjetas de la galería
+    const motionCards = document.querySelectorAll('.motion-card');
+    motionCards.forEach(card => {
+        const imgDiv = card.querySelector('.img-motion');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            if(imgDiv) imgDiv.style.transform = `perspective(300px) rotateY(${x * 6}deg) rotateX(${y * -4}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            if(imgDiv) imgDiv.style.transform = 'perspective(300px) rotateY(0deg) rotateX(0deg)';
+        });
+    });
+    
+    // Intersection Observer para animación de entrada
+    const animatedElements = document.querySelectorAll('.glass-card, .event-card, .artist-grid, .youtube-card, .cta-section, .motion-card, .video-hero');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add('fade-in-up');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+    animatedElements.forEach(el => {
+        el.classList.add('animate-hidden');
+        observer.observe(el);
+    });
+    
+    // Smooth scroll para anclas
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash === "#tickets" || hash === "#artist" || hash === "#events" || hash === "#featuredVideo" || hash === "#galleryChannel") {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
